@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0D0D0D;
+  --color-surface: #171717;
+  --color-surface-hover: #202020;
+  --color-accent: #F5B942;
+  --color-border: #2A2A2A;
+  --color-muted: #A1A1AA;
+  --font-sans: "Inter", sans-serif;
+}
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #F5F5F5;
+  background-color: #0D0D0D;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #F5B942;
+  color: #0D0D0D;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0D0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 10px;
+}
+/* Print layout */
+@media print {
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+    color-scheme: light;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #call-sheet,
+  #call-sheet * {
+    visibility: visible;
+  }
+
+  #call-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0 !important;
+    border: none !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  #call-sheet * {
+    color: black !important;
+    background-color: transparent !important;
+    border-color: #dddddd !important;
+    box-shadow: none !important;
+  }
+
+  #call-sheet .bg-accent {
+    background-color: #f5b942 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #call-sheet > div:first-child {
+    display: none !important;
+  }
+
+  #call-sheet .rounded-xl {
+    break-inside: avoid;
+  }
+
+  header,
+  footer {
+    display: none !important;
+  }
+}
